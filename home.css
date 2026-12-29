@@ -38,7 +38,7 @@
 .ledger{margin:1.9rem 0 0;display:grid;gap:.15rem}
 .ledger div{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px solid var(--line)}
 .ledger dt,.ledger dd{margin:0;min-width:0}
-.ledger dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.ledger dd{flex-shrink:0;max-width:65%;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .ledger .sum{font-weight:630;font-size:1.1875rem;border-bottom:0}
 .ledger .minus dd{color:var(--wait-text)}
 .maxp{margin-top:1.4rem;font-size:1.0625rem}
