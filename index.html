@@ -1,1 +1,188 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Free small business acquisition payback calculator that accounts for replacing the seller’s work and downside profit."><link rel="canonical" href="https://ownerfreetools.onrender.com/"><meta name="viewport" content="width=device-width, initial-scale=1"><meta property="og:title" content="Free Acquisition Payback Calculator | OwnerFreeTools"><meta property="og:description" content="Estimate small business payback after replacing the owner's work. Free, no signup."><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OwnerFreeTools Acquisition Payback Calculator","url":"https://ownerfreetools.onrender.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for small business acquisition payback after replacing the seller's work, with a downside profit scenario."}</script><title>Free Acquisition Payback Calculator | OwnerFreeTools</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142438;font:16px system-ui;line-height:1.55}main{max-width:880px;margin:auto;padding:24px}header{background:#142438;color:white;padding:32px;border-radius:16px}header small{color:#a7c8b8;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);line-height:1.1}section{background:white;border:1px solid #dce4e1;padding:24px;border-radius:12px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px}label{display:block;font-weight:600}input{width:100%;padding:12px;border:1px solid #8a9b9e;border-radius:6px;font:inherit}output{display:block;background:#e6f0eb;padding:16px;border-radius:8px;font-size:23px;font-weight:bold;overflow-wrap:anywhere}button{background:#142438;color:white;border:0;border-radius:6px;padding:12px;font:inherit}small{display:block}footer{font-size:14px;color:#52636d}</style></head><body><main><header><small>OWNERFREETOOLS / FREE PREVIEW</small><h1>Buy a business, not another job.</h1><p>Estimate acquisition payback after replacing the owner's work.</p></header><section><h2>Deal assumptions</h2><p>Use one currency throughout. Default values are fictional. Edit any field to update the results instantly. No signup required.</p><form id="calc"><div class="grid"><label>Purchase price<input id="price" type="number" min="0" step="any" value="10000" required></label><label>Reserve and fees<input id="reserve" type="number" min="0" step="any" value="2000" required></label><label>Reported monthly profit<input id="profit" type="number" step="any" value="1000" required></label><label>Monthly replacement cost<input id="replace" type="number" min="0" step="any" value="400" required></label><label>Additional monthly costs<input id="extra" type="number" min="0" step="any" value="40" required></label><label>Reported profit decline (%)<input id="decline" type="number" min="0" max="100" step="any" value="30" required></label><label>Target payback (months)<input id="target" type="number" min="1" step="any" value="36" required></label></div><p><button type="submit">Calculate</button></p></form><p id="status" role="status"></p><div id="results" aria-live="polite" class="grid"><div>Adjusted monthly profit<output id="normal"></output></div><div>Downside monthly profit<output id="stress"></output></div><div>Downside payback<output id="payback"></output></div><div>Maximum price under downside<output id="maxprice"></output></div></div></section><section><h2>Estimate the cost of replacing the owner</h2><p><a href="/owner-replacement.html">Free owner replacement cost calculator</a> — calculate outsourcing costs from weekly hours and hourly rates before entering your acquisition assumptions.</p></section><section><h2>Compare deals with a worked example</h2><p><a href="/acquisition-payback-guide.html">Read the acquisition payback guide</a> — see why the cheaper of two fictional deals can have a longer payback once workload and downside costs are included.</p></section><section><h2>Buyer guides</h2><p><a href="/sde-vs-real-profit.html">SDE vs real profit after you replace the owner</a></p><p><a href="/how-much-to-pay-for-owner-run-business.html">How much to pay for a small business that depends on its owner</a></p><p><a href="/laundromat-acquisition-payback-example.html">Laundromat acquisition payback: a worked example</a></p><p><a href="/car-wash-acquisition-payback-example.html">Car wash acquisition payback: a worked example</a></p><p><a href="/vending-route-acquisition-payback-example.html">Vending route acquisition payback: a worked example</a></p></section><section><h2>Go beyond payback</h2><p>The full Owner-Free Acquisition Toolkit includes deal comparison, downside analysis, a due diligence checklist and report export. Launch price: $20.99 USD until January 5, 2027 (regular $29.99), applied automatically at checkout. 14-day money-back guarantee.</p><p><a href="https://malinski5.gumroad.com/l/acquisition-toolkit" style="display:inline-block;background:#142438;color:white;padding:13px 20px;border-radius:8px;font-weight:700;text-decoration:none">View the full toolkit on Gumroad — $20.99 launch price</a></p><p><small>Digital ZIP download (HTML calculator and instructions). Checkout, delivery and applicable purchase terms are handled on Gumroad.</small></p><p>Evaluating a small business acquisition? <a href="https://github.com/kv5n8852g8-dot/ownerfreetools/issues/new">Share feedback on GitHub</a>: what decision are you making, what is missing, and would the full toolkit be useful at this price? Feedback is optional and public; a GitHub account is required. Do not include personal or confidential deal details.</p></section><footer>Educational decision support, not investment advice. Simple undiscounted payback excludes buyer taxes and financing. No guarantee of returns. Calculator inputs are processed locally and are not transmitted by the calculator. Hosting providers may process standard connection logs. Verify seller claims independently.</footer></main><script>const $=id=>document.getElementById(id);function compute(p,r,g,w,e,d,t){const n=g-w-e,s=g-Math.max(0,g)*d/100-w-e;return [n,s,s>0?(p+r)/s:null,Math.max(0,s*t-r)]}function clear(){for(const id of ['normal','stress','payback','maxprice'])$(id).textContent='—';$('status').textContent='Enter valid, finite assumptions to calculate.'}function run(){const a=['price','reserve','profit','replace','extra','decline','target'].map(id=>$(id).valueAsNumber);if(!$('calc').checkValidity()||!a.every(Number.isFinite))return clear();const [n,s,p,m]=compute(...a);if(![n,s,m].every(Number.isFinite)||(p!==null&&!Number.isFinite(p)))return clear();const f=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});$('status').textContent='';$('normal').textContent=f(n);$('stress').textContent=f(s);$('payback').textContent=p===null?'No positive payback':f(p)+' months';$('maxprice').textContent=f(m)}$('calc').addEventListener('submit',e=>{e.preventDefault();run()});$('calc').addEventListener('input',run);run();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Acquisition Payback Calculator | OwnerFreeTools</title>
+<meta name="description" content="Free small business acquisition payback calculator that accounts for replacing the seller’s work and downside profit.">
+<link rel="canonical" href="https://ownerfreetools.onrender.com/">
+<meta property="og:title" content="Free Acquisition Payback Calculator | OwnerFreeTools">
+<meta property="og:description" content="Estimate small business payback after replacing the owner's work. Free, no signup.">
+<meta name="theme-color" content="#cfe6da"><link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OwnerFreeTools Acquisition Payback Calculator","url":"https://ownerfreetools.onrender.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for small business acquisition payback after replacing the seller's work, with a downside profit scenario."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main"><a class="home" href="/" rel="home" translate="no">OwnerFreeTools</a><ul><li><a href="/#calculator">Calculator</a></li><li><a href="/#examples">Examples</a></li><li><a href="/#guides">Guides</a></li><li><a href="/#toolkit">Toolkit</a></li></ul></nav>
+<main id="main">
+<section class="hero">
+  <h1><span>Buy a business,</span> <span>not another job.</span></h1>
+  <div class="lead">
+    <p>See how long a small business takes to pay you back once someone else does the seller’s work.</p>
+    <a class="button" href="#calculator">Check a Deal</a>
+  </div>
+  <figure class="wait" data-picture aria-labelledby="wait-cap">
+    <div class="wait-labels"><p><b>33 months</b>in the listing</p><p><b>98 months</b>after paying for the seller’s work</p></div>
+    <div class="months" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i><i style="--n:28"></i><i style="--n:29"></i><i style="--n:30"></i><i style="--n:31"></i><i style="--n:32"></i><i style="--n:33"></i><i style="--n:34"></i><i style="--n:35"></i><i style="--n:36"></i><i style="--n:37"></i><i style="--n:38"></i><i style="--n:39"></i><i style="--n:40"></i><i style="--n:41"></i><i style="--n:42"></i><i style="--n:43"></i><i style="--n:44"></i><i style="--n:45"></i><i style="--n:46"></i><i style="--n:47"></i><i style="--n:48"></i><i style="--n:49"></i><i style="--n:50"></i><i style="--n:51"></i><i style="--n:52"></i><i style="--n:53"></i><i style="--n:54"></i><i style="--n:55"></i><i style="--n:56"></i><i style="--n:57"></i><i style="--n:58"></i><i style="--n:59"></i><i style="--n:60"></i><i style="--n:61"></i><i style="--n:62"></i><i style="--n:63"></i><i style="--n:64"></i></div>
+    <figcaption id="wait-cap">Payback on a fictional $150,000 laundromat. The seller works 20 hours a week, and profit falls 15% in a slow year.</figcaption>
+  </figure>
+</section>
+
+<section class="block" id="calculator">
+  <h2>Try the numbers from your listing</h2>
+  <p class="sub">Results change as you type. The starting figures are made up. Use one currency throughout.</p>
+  <div class="calc">
+    <form id="calc" autocomplete="off">
+      <fieldset><legend>The listing</legend>
+        <label class="field">Purchase price<input id="price" name="price" type="number" inputmode="decimal" min="0" step="any" value="10000" required></label>
+        <label class="field">Reserve and fees<input id="reserve" name="reserve" type="number" inputmode="decimal" min="0" step="any" value="2000" required></label>
+        <label class="field wide">Reported monthly profit<input id="profit" name="profit" type="number" step="any" value="1000" required></label>
+      </fieldset>
+      <fieldset><legend>Monthly costs not in the listing</legend>
+        <label class="field">Replacing the owner<input id="replace" name="replace" type="number" inputmode="decimal" min="0" step="any" value="400" required></label>
+        <label class="field">Other new costs<input id="extra" name="extra" type="number" inputmode="decimal" min="0" step="any" value="40" required></label>
+        <p class="hint">Not sure? <a href="/owner-replacement.html">Work it out from weekly hours</a>.</p>
+      </fieldset>
+      <fieldset><legend>Your test</legend>
+        <label class="field">Profit falls by (%)<input id="decline" name="decline" type="number" inputmode="decimal" min="0" max="100" step="any" value="30" required></label>
+        <label class="field">Target payback (months)<input id="target" name="target" type="number" inputmode="decimal" min="1" step="any" value="36" required></label>
+      </fieldset>
+      <button class="button" type="submit">Show the Result</button>
+    </form>
+    <div class="result" id="result" tabindex="-1" role="region" aria-label="Result">
+      <p id="status" role="status"></p>
+      <div aria-live="polite" aria-atomic="true">
+        <p>Payback in a slow period</p>
+        <output class="big" id="payback" form="calc"></output>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="grid" id="grid" aria-hidden="true"></div>
+      <p class="gridnote" id="gridnote"></p>
+      <dl class="ledger">
+        <div><dt>Reported monthly profit</dt><dd id="l-profit"></dd></div>
+        <div class="minus"><dt>Slow period</dt><dd id="l-slow"></dd></div>
+        <div class="minus"><dt>Replacing the owner</dt><dd id="l-owner"></dd></div>
+        <div class="minus"><dt>Other new costs</dt><dd id="l-extra"></dd></div>
+        <div class="sum"><dt>Left each month</dt><dd id="stress"></dd></div>
+        <div><dt>Without the slow period</dt><dd id="normal"></dd></div>
+      </dl>
+      <p class="maxp">Highest price that still meets your target: <output id="maxprice" form="calc"></output></p>
+    </div>
+  </div>
+</section>
+
+<section class="block wash">
+  <div>
+    <h2>“Mostly automated” took 25 hours a week</h2>
+    <p class="sub">That was the seller’s job at a fictional self-serve car wash. The listing showed $6,000 a month in profit. These costs were not in it.</p>
+  </div>
+  <ul class="jobs">
+    <li><strong>Bay cleaning and daily checks</strong><span>Part-time attendant</span><data value="1400">$1,400</data></li>
+    <li><strong>Pump, hose and boiler repairs</strong><span>Maintenance contractor</span><data value="700">$700</data></li>
+    <li><strong>Collections, chemicals, admin</strong><span>New owner, 3 hours a week</span><data value="250">$250</data></li>
+    <li class="total"><strong>Every month</strong><data value="2350">$2,350</data></li>
+  </ul>
+</section>
+
+<section class="hours">
+  <h2>5&nbsp;hours at $25 and 2&nbsp;hours at $50, every week, cost <em>$975 a month.</em></h2>
+  <div class="lead">
+    <p>Ask the seller for a task log, then put a price on each kind of work.</p>
+    <a class="button light" href="/owner-replacement.html">Price the Owner’s Hours</a>
+  </div>
+</section>
+
+<section class="block">
+  <h2>The cheaper deal took twice as long</h2>
+  <p class="sub">Deal B costs 3,000 less but needs more of its owner. Both fictional deals assume profit falls 25%.</p>
+  <div class="deals">
+    <div class="deal a"><div><h3>Deal A</h3><p>Price 15,000</p></div><div class="track"><div class="fill" style="--m:42.5">42.5 months</div><span class="goal"></span></div></div>
+    <div class="deal b"><div><h3>Deal B</h3><p>Price 12,000</p></div><div class="track"><div class="fill" style="--m:80">80 months</div><span class="goal"></span></div></div>
+    <p class="goalnote">36-month target</p>
+  </div>
+  <div class="after"><p>Neither one meets the target at its asking price.</p><a href="/acquisition-payback-guide.html">See the full comparison</a></div>
+</section>
+
+<section class="block" id="examples">
+  <h2>Three businesses that look hands-off</h2>
+  <p class="sub">Payback in the listing, then after paying for the seller’s work in a slow year. All three are fictional.</p>
+  <ul class="cases">
+    <li><a href="/laundromat-acquisition-payback-example.html"><h3>Laundromat</h3><p>$150,000, seller works 20 hours a week</p><p class="shift">33 to <b>98 months</b></p></a></li>
+    <li><a href="/car-wash-acquisition-payback-example.html"><h3>Car wash</h3><p>$220,000, seller works 25 hours a week</p><p class="shift">37 to <b>90 months</b></p></a></li>
+    <li><a href="/vending-route-acquisition-payback-example.html"><h3>Vending route</h3><p>$60,000, seller works 15 hours a week</p><p class="shift">24 to <b>104 months</b></p></a></li>
+  </ul>
+</section>
+
+<section class="block proof">
+  <h2>Ask for this before you make an offer</h2>
+  <ul>
+    <li><b>Monthly statements</b><span>Matched to payment processor and bank records.</span></li>
+    <li><b>The owner’s time log</b><span>With contractor costs and written steps for repeat tasks.</span></li>
+    <li><b>Where customers come from</b><span>Including churn, seasons and reliance on one platform.</span></li>
+    <li><b>What transfers to you</b><span>Accounts, licenses, IP and key supplier agreements.</span></li>
+    <li><b>What you will owe</b><span>Working capital, debt and tax, reviewed with an adviser.</span></li>
+  </ul>
+</section>
+
+<section class="block guides" id="guides">
+  <h2>Learn the math</h2>
+  <div class="first"><a href="/how-much-to-pay-for-owner-run-business.html">How much to pay for a business that depends on its owner</a><p>Start with the payback you want and work back to a price.</p></div>
+  <div class="rest">
+    <div><a href="/sde-vs-real-profit.html">SDE vs real profit</a><p>Why the seller’s earnings figure assumes you do the job for free.</p></div>
+    <div><a href="/acquisition-payback-guide.html">How to calculate payback</a><p>Each step, with two deals worked through side by side.</p></div>
+  </div>
+</section>
+
+<section class="kit" id="toolkit">
+  <div>
+    <h2>Compare several deals at once</h2>
+    <ul><li>Side-by-side deal comparison</li><li>Downside analysis</li><li>Due diligence checklist</li><li>Report export</li></ul>
+  </div>
+  <div>
+    <p class="price">$20.99</p>
+    <p class="terms">USD launch price until January 5, 2027, applied at checkout. Regular price $29.99. 14-day money-back guarantee.</p>
+    <a class="button" href="https://malinski5.gumroad.com/l/acquisition-toolkit">Get the Toolkit on Gumroad</a>
+    <p class="fine">The Owner-Free Acquisition Toolkit is a ZIP download with an HTML calculator and instructions. Gumroad handles checkout, delivery and purchase terms.</p>
+  </div>
+</section>
+</main>
+<footer class="end">
+  <p>Is something missing? <a href="https://github.com/kv5n8852g8-dot/ownerfreetools/issues/new">Send feedback on GitHub</a>. Posts are public and need a GitHub account, so leave out personal and confidential deal details.</p>
+  <p>Educational decision support, not investment advice. Simple undiscounted payback excludes buyer taxes and financing. No guarantee of returns. Calculator inputs are processed locally and are not transmitted by the calculator. Hosting providers may process standard connection logs. Verify seller claims independently.</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+function compute(p,r,g,w,e,d,t){const n=g-w-e,s=g-Math.max(0,g)*d/100-w-e;return [n,s,s>0?(p+r)/s:null,Math.max(0,s*t-r)]}
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),whole=x=>x.toLocaleString('en-US',{maximumFractionDigits:0});
+const minus=x=>x===0?'0':(x>0?'\u2212':'+')+fmt(Math.abs(x));
+const plural=(x,f)=>f(x)+(f(x)==='1'?' month':' months');
+const CAP=240;
+function clear(){for(const id of ['normal','stress','payback','maxprice','l-profit','l-slow','l-owner','l-extra'])$(id).textContent='\u2014';$('grid').replaceChildren();$('gridnote').textContent='';$('verdict').textContent='';$('status').textContent='Fill in every field with a valid number to see the result.'}
+function draw(listing,months,target){
+  const frag=document.createDocumentFragment(),total=months===null?0:Math.min(CAP,Math.ceil(months));
+  const base=listing===null?0:Math.ceil(listing),goal=Math.ceil(target);
+  for(let i=1;i<=total;i++){const c=document.createElement('i');if(i>base)c.className='w';if(i===goal)c.classList.add('t');frag.append(c)}
+  $('grid').replaceChildren(frag);
+  $('gridnote').textContent=months===null?'':'One block is one month.'+(goal<=total?' The outlined block is your target.':'')+(months>CAP?' Only the first 20 years are drawn.':'');
+}
+function run(){
+  const a=['price','reserve','profit','replace','extra','decline','target'].map(id=>$(id).valueAsNumber);
+  if(!$('calc').checkValidity()||!a.every(Number.isFinite))return clear();
+  const [n,s,p,m]=compute(...a),[price,reserve,g,w,e,d,t]=a;
+  if(![n,s,m].every(Number.isFinite)||(p!==null&&!Number.isFinite(p)))return clear();
+  const listing=g>0?(price+reserve)/g:null;
+  $('status').textContent='';
+  $('normal').textContent=fmt(n);$('stress').textContent=fmt(s);
+  $('payback').textContent=p===null?'No payback':plural(p,fmt);
+  $('maxprice').textContent=fmt(m);
+  $('l-profit').textContent=fmt(g);$('l-slow').textContent=minus(Math.max(0,g)*d/100);$('l-owner').textContent=minus(w);$('l-extra').textContent=minus(e);
+  $('verdict').textContent=p===null?'In a slow period this business earns nothing after the owner\u2019s work is paid for.'
+    :'On the listing\u2019s numbers it would be '+plural(listing,whole)+'. '+(p<=t?'This deal meets your '+fmt(t)+'-month target.':'This deal misses your '+fmt(t)+'-month target.');
+  draw(listing,p,t);
+}
+$('calc').addEventListener('submit',e=>{e.preventDefault();run();$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})});
+$('calc').addEventListener('input',run);run();
+</script>
+</body>
+</html>
